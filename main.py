@@ -1,7 +1,7 @@
 import telebot
 
 # Токен от @BotFather
-TOKEN = 'AAE_Ht8K7RIHRmpnJ_nNQAmGWQyezKxFLgk'
+TOKEN = '8787424254:AAE_Ht8K7RIHRmpnJ_nNQAmGWQyezKxFLgk'
 
 # Твой ID в Telegram (куда будут приходить сообщения)
 ADMIN_ID = 8557202861
