@@ -19,9 +19,9 @@ def run_flask():
 TOKEN = '8895495119:AAG64bXcmS_yN9F1JPa06oF59TY4t5iFuNs'
 ADMIN_ID = 8895495119  # Укажи свой Telegram ID числом
 
-bot.remove_webhook()
-
 bot = telebot.TeleBot(TOKEN)
+
+bot.remove_webhook()
 
 # Хранилище состояний пользователей
 # waiting_for_post: {user_id: True} — ждем пост от пользователя
