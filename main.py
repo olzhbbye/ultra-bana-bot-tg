@@ -31,7 +31,7 @@ def handle_menu_buttons(message):
             "Напиши команду /send и через пробел твой текст или медиа.\n"
             "Пример: `/send Всем привет, опубликовайте этот пост!`\n\n"
             "🔒 *Ваше сообщение передается полностью анонимно!*",
-            parse_mode="Markdown"
+            
         )
     elif message.text == "❓ Хелп / Помощь":
         bot.send_message(
@@ -40,9 +40,11 @@ def handle_menu_buttons(message):
             "1. Чтобы отправить пост, нажми кнопку «Написать анонимно».\n"
             "2. Напиши команду `/send` и твой текст.\n"
             "3. Администраторы получат пост и опубликуют его в канале!",
-            parse_mode="Markdown"
+            
         )
 
+# Отправка сообщения через команду /send
+@bot.message_handler(commands=['send'])
 # Отправка сообщения через команду /send
 @bot.message_handler(commands=['send'])
 def handle_send_command(message):
@@ -52,10 +54,38 @@ def handle_send_command(message):
     if not user_text:
         bot.reply_to(
             message, 
-            "⚠️ Вы не ввели текст! Напишите: `/send ваш текст`", 
-            parse_mode="Markdown"
+            "⚠️ Вы не ввели текст! Напишите: /send ваш текст"
         )
         return
+
+    # Собираем данные пользователя без Markdown-разметки (чтобы не было ошибок из-за имён)
+    user = message.from_user
+    first_name = user.first_name or ""
+    last_name = user.last_name or ""
+    full_name = f"{first_name} {last_name}".strip()
+    username = f"@{user.username}" if user.username else "Нет юзернейма"
+    
+    user_info = (
+        f"📩 Новое сообщение в предложку!\n"
+        f"👤 От: {full_name}\n"
+        f"🏷 Username: {username}\n"
+        f"🆔 ID: {user.id}\n"
+        f"-----------------------------\n"
+        f"💬 Текст: {user_text}"
+    )
+
+    try:
+        # Отправляем админу обычный текст без parse_mode
+        bot.send_message(ADMIN_ID, user_info)
+        
+        # Пользователю пишем, что всё ушло анонимно
+        bot.reply_to(
+            message, 
+            "🔒 Ваше сообщение анонимно отправлено администраторам!"
+        )
+    except Exception as e:
+        print(f"Ошибка отправки: {e}")
+        bot.reply_to(message, "❌ Не удалось отправить сообщение. Попробуйте позже.")
 
     # Собираем данные пользователя для админа
     user = message.from_user
